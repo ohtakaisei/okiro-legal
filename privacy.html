@@ -18,7 +18,7 @@
     <p class="muted">発効日: 2026年8月16日 ／ 最終更新日: 2026年12月26日</p>
 
     <h2>要約 — あなたのデータは収集しません</h2>
-    <p>OKIRO（以下「本アプリ」）は、<strong>いかなる個人情報・利用データも収集、送信、共有しません</strong>。アラーム、起床記録、設定を含むすべてのデータは、お使いのデバイス内にのみ保存されます。アカウント登録は不要で、広告や外部トラッキングSDKも一切含まれていません。</p>
+    <p>OKIRO（以下「本アプリ」）は、<strong>いかなる個人情報・利用データも収集、送信、共有しません</strong>（例外として、天気を表示するときは、約1kmに丸めたおおまかな位置を天気サービスに送ります。iPhone では Apple Weather、Android では MET Norway です。下の「位置情報」の項をご覧ください）。アラーム、起床記録、設定を含むすべてのデータは、お使いのデバイス内にのみ保存されます。アカウント登録は不要で、広告や外部トラッキングSDKも一切含まれていません。</p>
 
     <h2>1. 保存されるデータ</h2>
     <p>以下のデータは、機能の提供のためにデバイス内（および同一デバイス内のウィジェット共有領域）にのみ保存されます。</p>
@@ -67,6 +67,7 @@
       <li><strong>Wear OS</strong> — 電話とウォッチの間では、鳴動の開始・停止、手首での完了、スマート起床の予定、「寝る」の記録だけをやり取りします。通信は同じ Google アカウントの端末どうしの Wearable Data Layer で行われ、開発者には届きません。ウォッチの手首の動き（スマート起床）はウォッチ内だけで判定します。</li>
       <li><strong>マイク（いびき録音）</strong> — 第 2 章と同じく、夜ごとのオプトインで、解析は端末内、音声は一切送信しません。音声クリップと夜の記録はアプリ専用の保存領域（バックアップの対象外の領域）に置き、30 日を過ぎると自動的に削除されます。</li>
       <li><strong>カメラ・歩数センサー・カレンダー</strong> — 第 2 章と同じです。写真ミッションの判定とバーコードの読み取りは端末内で行い、画像は送信しません。タグミッションで登録したバーコードは番号そのものを保存せず、一方向ハッシュだけを端末内に置きます。歩数は「身体活動」の権限で歩数ミッションの判定にのみ使います。</li>
+      <li><strong>位置情報（Android）</strong> — 天気のためだけに使用します（アラームを止めたあとの「朝の一枚」と、天気に合わせて変わる部屋のようす）。使うかどうかは選べて、許可しなくてもアラームはそのまま使えます。「おおよその現在地」の権限だけを使い、位置を約1kmに丸めて、その場所の天気を受け取るためにノルウェー気象研究所（MET Norway、api.met.no）へ送ります。このとき、アプリの名前と版、通信に必要な IP アドレスも MET Norway に伝わります。開発者には届きません。丸めた位置と受け取った天気は端末内の一時的な保存領域に置き、設定の「天気を表示」をオフにすると消えます。</li>
       <li><strong>端末内の判定に使う Google の部品</strong> — バーコードの読み取りに Google の ML Kit、いびきの音の分類に MediaPipe を使います。画像・音声は端末の中だけで処理され送信されませんが、これらの部品は性能と利用状況の指標（端末の機種・OS・アプリの版・処理時間・エラーの種類・インストールごとの識別子）を Google に送ることがあります。Google Play のデータ セーフティでは、この分を「診断」「デバイス ID」の収集として申告しています。個人を特定する情報・位置情報・録音・写真は含まれません。</li>
       <li><strong>バックアップ</strong> — Android 版は、アラーム・記録・いびきの録音・設定を含むすべてのデータを Google のバックアップと端末間の転送から除外しています。アプリを削除すると、これらのデータも削除され、クラウドに控えは残りません。</li>
       <li><strong>通知・正確なアラーム・全画面表示・電池の最適化の除外</strong> — いずれもアラームを設定した時刻に確実に鳴らすためだけに使います。電池の最適化の除外は任意で、アプリ内の「鳴るための設定」からご自身で選んだときだけ求めます。</li>
@@ -79,7 +80,7 @@
     <h1>Privacy Policy (English)</h1>
     <p class="muted">Effective date: August 16, 2026 / Last updated: December 26, 2026</p>
     <h2>Summary — We collect nothing</h2>
-    <p>OKIRO does <strong>not collect, transmit, or share any personal information or usage data</strong>. All of your data — alarms, wake logs, snore-recording nights, and settings — is stored only on your device (and the widget's shared container on the same device). No account is required. The app contains no ads and no third-party tracking SDKs.</p>
+    <p>OKIRO does <strong>not collect, transmit, or share any personal information or usage data</strong> (as an exception, to show the weather, your approximate location, rounded to about a kilometre, is sent to a weather service: Apple Weather on iPhone, MET Norway on Android; see the Location items below). All of your data — alarms, wake logs, snore-recording nights, and settings — is stored only on your device (and the widget's shared container on the same device). No account is required. The app contains no ads and no third-party tracking SDKs.</p>
     <h2>Permissions</h2>
     <ul>
       <li><strong>Notifications</strong> — used to ring your alarms.</li>
@@ -102,6 +103,7 @@
       <li><strong>Wear OS</strong> — the phone and the watch exchange only alarm start/stop signals, wrist dismissals, the smart-wake schedule and your "going to bed" taps, over the Wearable Data Layer between devices on the same Google account. Nothing reaches the developer. Wrist motion for smart wake is evaluated on the watch itself.</li>
       <li><strong>Microphone (snore recorder)</strong> — as in Permissions above: opt-in night by night, analysed on the device, audio never transmitted. Clips and nights are kept in the app's private, non-backed-up storage and deleted automatically after 30 days.</li>
       <li><strong>Camera, step sensor, calendar</strong> — as in Permissions above. Photo-mission matching and barcode reading happen on the device; no images are uploaded. A barcode registered for the tag mission is never stored itself, only a one-way hash on the device. Steps use the Physical activity permission only to judge the steps mission.</li>
+      <li><strong>Location (Android)</strong> — used only for the weather: in Morning Glance after you stop your alarm, and in how your room looks. It is optional; your alarms work the same without it. OKIRO asks only for the approximate location permission, rounds the location to about a kilometre, and sends it to the Norwegian Meteorological Institute (MET Norway, api.met.no) to get the forecast for that place. The app's name and version, and the IP address any connection needs, reach MET Norway with it. Nothing reaches the developer. The rounded location and the forecast are kept in temporary storage on your device and are deleted when you turn the weather off in Settings.</li>
       <li><strong>On-device Google components</strong> — barcode reading uses Google's ML Kit and snore classification uses MediaPipe. Images and audio stay on the device, but these components may send performance and usage metrics to Google (device model, OS and app version, processing time, error types and a per-installation identifier). This is declared in the Google Play Data safety section as collection of "Diagnostics" and "Device or other IDs". It contains no personal information, location, recordings or photos.</li>
       <li><strong>Backups</strong> — the Android app excludes all of its data (alarms, logs, snore recordings, settings) from Google backup and device-to-device transfer. Uninstalling the app deletes it, and no copy exists in the cloud.</li>
       <li><strong>Notifications, exact alarms, full-screen alerts, battery-optimisation exemption</strong> — used solely so that an alarm rings at the time you set. The battery-optimisation exemption is optional and requested only when you choose it from the in-app reliability checklist.</li>
